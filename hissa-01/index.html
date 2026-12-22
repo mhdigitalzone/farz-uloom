@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوتِ اسلامی فرض علوم — کتاب العقائد کوئز</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --green:#0b6e3f;--green-dark:#074d2c;--green-deep:#053d22;
+    --green-light:#e7f4ec;--green-mid:#cdeedd;--gold:#c9a227;
+    --ink:#1c2b22;--muted:#5a6d61;--red:#b3261e;--red-bg:#fdecea;
+    --card:#ffffff;--line:#d8e6dc;
+  }
+  body{
+    font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;
+    background:linear-gradient(180deg,#eaf5ee 0%,#f7fbf8 55%,#ffffff 100%);
+    color:var(--ink);min-height:100vh;line-height:2;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px 48px}
+  header{
+    background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 70%,var(--green-deep) 100%);
+    color:#fff;text-align:center;padding:26px 16px 20px;border-bottom:4px solid var(--gold);
+    border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(7,77,44,.25);
+  }
+  header .brand{font-size:15px;opacity:.92}
+  header h1{font-size:32px;line-height:1.9;font-weight:700}
+  header .sub{font-size:15px;opacity:.9}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px 18px;margin-top:18px;box-shadow:0 4px 14px rgba(7,77,44,.08);
+  }
+  .chip{
+    display:inline-block;background:var(--green-light);color:var(--green-dark);
+    border:1px solid var(--green-mid);border-radius:999px;padding:0 14px;font-size:14px;
+  }
+  h2{font-size:23px;line-height:2;color:var(--green-dark)}
+  p{font-size:17px}
+  .muted{color:var(--muted);font-size:15px}
+  .btn{
+    display:block;width:100%;border:none;cursor:pointer;text-align:center;
+    font-family:inherit;font-size:18px;line-height:2.1;border-radius:14px;
+    padding:8px 16px;margin-top:14px;transition:transform .08s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(11,110,63,.35)}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-soft{background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid)}
+  .progress-track{height:10px;background:var(--green-light);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#159a58);border-radius:999px;transition:width .35s ease}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .question{font-size:21px;line-height:2.15;margin:12px 0 6px;font-weight:600}
+  .option{
+    display:block;width:100%;text-align:right;font-family:inherit;font-size:18px;line-height:2.05;
+    background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 16px;margin-top:10px;cursor:pointer;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .option:hover{border-color:var(--green)}
+  .option:disabled{cursor:default;opacity:1}
+  .option.correct{background:var(--green-light);border-color:var(--green);color:var(--green-deep);font-weight:700}
+  .option.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  .feedback{border-radius:14px;padding:10px 16px;margin-top:16px;font-size:16px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-light);border:1px solid var(--green-mid)}
+  .feedback.no{background:var(--red-bg);border:1px solid #f3c2bf}
+  .feedback .verdict{font-size:19px;font-weight:700}
+  .feedback.ok .verdict{color:var(--green-dark)}
+  .feedback.no .verdict{color:var(--red)}
+  .source{color:var(--muted);font-size:14.5px;margin-top:2px}
+  .score-big{font-size:44px;line-height:1.6;color:var(--green-dark);text-align:center;font-weight:700}
+  .score-line{font-size:21px;line-height:2.1;color:var(--green-deep);text-align:center;font-weight:700}
+  .cert .cert-score{font-size:34px;line-height:1.7;color:var(--green-dark);font-weight:700}
+  .stars{text-align:center;font-size:34px;letter-spacing:6px;color:#d8d8d8;line-height:1.6}
+  .stars .on{color:var(--gold)}
+  .center{text-align:center}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;line-height:1.95}
+  th{color:var(--green-dark);background:var(--green-light)}
+  td.num,th.num{text-align:center;white-space:nowrap}
+  input[type="text"]{
+    width:100%;font-family:inherit;font-size:18px;line-height:2;padding:6px 14px;margin-top:10px;
+    border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-align:center;
+  }
+  input[type="text"]:focus{outline:none;border-color:var(--green)}
+  .cert{
+    border:3px double var(--green);border-radius:18px;padding:26px 20px;text-align:center;
+    background:linear-gradient(180deg,#ffffff,#f2faf5);margin-top:18px;
+  }
+  .cert .brand{color:var(--green-dark);font-size:16px}
+  .cert h2{font-size:27px}
+  .cert .name{font-size:26px;font-weight:700;color:var(--green-deep);line-height:2.1}
+  .cert .gold-line{height:3px;background:var(--gold);border-radius:99px;margin:10px auto;width:55%}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px;line-height:2}
+  @media print{
+    body{background:#fff}
+    header,.no-print{display:none!important}
+    .card{box-shadow:none;border:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">دعوتِ اسلامی فرض علوم</div>
+  <h1>کتاب العقائد</h1>
+  <div class="sub">حصہ اول — کوئز ٹیسٹ</div>
+</header>
+<div class="wrap">
+  <main id="app"></main>
+  <footer>نصاب مسائلِ نماز (سوالاً جواباً) — حصہ اول<br>دعوتِ اسلامی فرض علوم</footer>
+</div>
+
+<script>
+"use strict";
+const DATA = {"hissa": 1, "title": "کتاب العقائد", "branding": "دعوتِ اسلامی فرض علوم", "total_questions": 50, "chapters": [{"chapter": 1, "title": "اللہ پاک کی ذات و صفات کا بیان", "questions": [{"question": "اللہ پاک کے بارے میں ہمارا عقیدہ کیا ہے کہ اس کا شریک کون ہے؟", "options": ["اس کا کوئی شریک نہیں، نہ ذات میں، نہ صفات میں", "ذات میں شریک ہے، صفات میں نہیں", "صفات میں شریک ہے، ذات میں نہیں", "اسماء میں شریک ہے"], "correct_index": 0, "source": "سوال: اللہ پاک کے بارے میں ہمارا کیا عقیدہ ہونا چاہئے؟ نکتہ (1) (فیضان فرض علوم جلد اول ص 16،17)"}, {"question": "واجب الوجود سے کیا مراد ہے؟", "options": ["اس کا وجود ممکن اور عدم ضروری ہے", "اس کا وجود ضروری اور عدم (نہ ہونا) محال (ناممکن) ہے", "وہ حادث ہے یعنی پہلے نہ تھا پھر موجود ہوا", "وہ کسی کا محتاج ہے"], "correct_index": 1, "source": "سوال: اللہ پاک کے بارے میں ہمارا کیا عقیدہ ہونا چاہئے؟ نکتہ (3) (فیضان فرض علوم جلد اول ص 16،17)"}, {"question": "حقیقۃً روزی پہنچانے والا کون ہے؟", "options": ["ملائکہ وغیرہ ہم وسیلہ ہیں اور حقیقۃً روزی پہنچانے والا وہی ہے", "صرف ملائکہ ہیں", "تمام جہان اس کا محتاج نہیں", "وہ بے نیاز نہیں"], "correct_index": 0, "source": "سوال: اللہ پاک کے بارے میں ہمارا کیا عقیدہ ہونا چاہئے؟ نکتہ (10) (فیضان فرض علوم جلد اول ص 16،17)"}, {"question": "اللہ پاک کی صفات ذاتیہ کون سی ہیں؟", "options": ["حیات، قدرت، سنا، دیکھنا، کلام، علم، ارادہ", "جسم، جہت، مکان، شکل و صورت", "جھوٹ، دغا، خیانت، ظلم", "حرکت و سکون"], "correct_index": 0, "source": "سوال: اللہ پاک کی صفات ذاتیہ کون سی ہیں؟ (فیضان فرض علوم جلد اول ص 17)"}, {"question": "توحید سے کیا مراد ہے؟", "options": ["اللہ پاک کی وحدانیت کو ماننا یعنی اللہ پاک ایک ہے اور کوئی بھی اس کا شریک نہیں، نہ ذات میں، نہ صفات میں، نہ اسماء (ناموں) میں، نہ افعال (کاموں) میں اور نہ ہی احکام میں", "صرف ذات میں شریک نہ ماننا", "صرف افعال (کاموں) میں شریک نہ ماننا", "صرف احکام میں شریک نہ ماننا"], "correct_index": 0, "source": "سوال: توحید سے کیا مراد ہے؟ (اسلام کی بنیادی باتیں حصہ سوم ص 33)"}]}, {"chapter": 2, "title": "انبیائے کرام علیہم السلام کے متعلق عقائد", "questions": [{"question": "نبی کسے کہتے ہیں؟", "options": ["نبی اس انسان کو کہتے ہیں جسے اللہ پاک نے مخلوق کی ہدایت کے لیے وحی بھیجی ہو خواہ فرشتے کے ذریعے یا فرشتے کے بغیر", "جو نبی نئی شریعت لائے اسے نبی کہتے ہیں", "اللہ پاک کے کسی ولی سے خلافِ عادت ظاہر ہونے والی بات کو نبی کہتے ہیں", "فرشتوں میں سے ہر ایک کو نبی کہتے ہیں"], "correct_index": 0, "source": "سوال: نبی کسے کہتے ہیں؟ (اسلام کی بنیادی باتیں حصہ دوم ص 29)"}, {"question": "معجزہ کیا ہوتا ہے؟", "options": ["اللہ پاک کے کسی ولی سے خلافِ عادت ظاہر ہونے والی بات", "اللہ پاک نے اپنے پیغمبروں کی سچائی ظاہر کرنے کے لیے ان کے ہاتھوں پر ایسی چیزیں ظاہر فرمائیں جو بہت مشکل اور عادت کے خلاف ہیں اور دوسرے لوگ ایسا نہیں کر سکتے، ان چیزوں کو معجزہ کہتے ہیں", "نبیوں کی تعداد معین کرنا", "شفاعت یعنی سفارش"], "correct_index": 1, "source": "سوال: معجزہ کیا ہوتا ہے؟ (اسلام کی بنیادی باتیں حصہ سوم ص 41)"}, {"question": "نبیوں اور رسولوں کی تعداد کے متعلق ہمارا عقیدہ کیا ہے؟", "options": ["کوئی تعداد معین کرنا جائز نہیں، یوں کہا جائے کہ کم و بیش ایک لاکھ چوبیس ہزار انبیائے کرام علیہم السلام دنیا میں تشریف لائے", "ایک خاص تعداد معین کرنا ضروری ہے", "صرف چار نبیوں پر ایمان لانا ضروری ہے", "تعداد پر ایمان لانا ضروری نہیں"], "correct_index": 0, "source": "سوال: نبیوں اور رسولوں کی تعداد کے متعلق ہمارا عقیدہ کیا ہے؟ (اسلام کی بنیادی باتیں حصہ سوم ص 42تا43؛ مدنی مذاکرہ، قسط 15، ص 20)"}, {"question": "ختمِ نبوت سے کیا مراد ہے؟", "options": ["حضور صلی اللہ علیہ واٰلہ وسلم کے بعد بھی نیا نبی ہو سکتا ہے", "ہمارے آقا و مولیٰ حضور صلی اللہ علیہ واٰلہ وسلم آخری نبی ہیں، آپ کے زمانہ میں یا اس کے بعد قیامت تک کوئی نیا نبی نہیں ہو سکتا", "صرف آپ کے زمانہ میں نیا نبی نہیں ہو سکتا، بعد میں ہو سکتا ہے", "سلسلہ نبوت ختم نہیں ہوا"], "correct_index": 1, "source": "سوال: ختمِ نبوت سے کیا مراد ہے؟ (اسلام کی بنیادی باتیں حصہ سوم ص 57)"}, {"question": "مشہور آسمانی کتابیں کتنی ہیں اور تورات کس پر نازل ہوئی؟", "options": ["چار کتابیں بہت مشہور ہیں، تورات حضرت موسیٰ علیہ السلام پر نازل ہوئی", "چار کتابیں بہت مشہور ہیں، تورات حضرت داؤد علیہ السلام پر نازل ہوئی", "چار کتابیں بہت مشہور ہیں، تورات حضرت عیسیٰ علیہ السلام پر نازل ہوئی", "صرف ایک کتاب مشہور ہے، تورات حضرت موسیٰ علیہ السلام پر نازل ہوئی"], "correct_index": 0, "source": "سوال: مشہور آسمانی کتابیں کتنی ہیں اور کو ن سی کتاب کسی پر نازل ہوئی؟ (بہار شریعت ج 1، حصہ 1، ص 29)"}]}, {"chapter": 3, "questions": [{"correct_index": 0, "options": ["اجسام نوری", "مرد", "عورت", "نیکی کی قوت"], "question": "فرشتے کس قسم کے اجسام ہیں؟", "source": "سوال: فرشتے کیا ہیں؟ (فیضان فرض علوم جلد اول ص 40)"}, {"correct_index": 2, "options": ["مرد ہیں", "عورت ہیں", "نہ مرد ہیں نہ عورت", "کبھی مرد اور کبھی عورت ہیں"], "question": "فرشتے مرد ہیں یا عورت؟", "source": "سوال: فرشتے کیا ہیں؟ (فیضان فرض علوم جلد اول ص 40)"}, {"correct_index": 1, "options": ["صرف انسان کی شکل میں ظاہر ہوتے ہیں", "جو شکل چاہیں بن جائیں", "صرف دوسری شکل میں ظاہر ہوتے ہیں", "کوئی شکل اختیار نہیں کر سکتے"], "question": "اللہ تعالیٰ نے فرشتوں کو شکل کے بارے میں کیا طاقت دی ہے؟", "source": "سوال: فرشتے کیا ہیں؟ (فیضان فرض علوم جلد اول ص 40)"}, {"correct_index": 3, "options": ["قصداً کچھ کر لیتے ہیں", "سہواً کچھ کر لیتے ہیں", "خطاً کچھ کر لیتے ہیں", "کچھ نہیں کرتے، نہ قصداً، نہ سہواً، نہ خطاً"], "question": "فرشتے خدا کے حکم کے خلاف کیا کرتے ہیں؟", "source": "سوال: فرشتے کیا ہیں؟ (فیضان فرض علوم جلد اول ص 40)"}, {"correct_index": 0, "options": ["یہ دونوں باتیں کفر ہیں", "وہ اللہ پاک کے معصوم بندے ہیں", "وہ ہر قسم کے صغائر و کبائر سے پاک ہیں", "وہ اجسام نوری ہیں"], "question": "فرشتوں کے وجود کا انکار کرنا یا فرشتہ نیکی کی قوت کو کہنا اور اس کے سوا کچھ نہیں سمجھنا کیسا ہے؟", "source": "سوال: فرشتوں کے وجود کا انکار کرنا کیسا ہے؟ (بہار شریعت ج اول ص 95)"}], "title": "فرشتوں کا بیان"}, {"chapter": 4, "questions": [{"correct_index": 1, "options": ["نور سے", "آگ سے", "انسان کی طرح", "بدی کی قوت سے"], "question": "جنات کس سے پیدا کیے گئے ہیں؟", "source": "سوال: جنات کیا ہیں؟ (بہار شریعت، ج1، حصہ1، ص96)"}, {"correct_index": 0, "options": ["بہت طویل ہوتی ہیں", "انسان کی طرح ہوتی ہیں", "بعض کی طویل ہوتی ہیں", "ان کی عمریں نہیں ہوتیں"], "question": "جنات کی عمریں کیسی ہوتی ہیں؟", "source": "سوال: جنات کیا ہیں؟ (بہار شریعت، ج1، حصہ1، ص96)"}, {"correct_index": 2, "options": ["ذی عقل", "ارواح و اجسام والے", "شیطان", "بدی کی قوت"], "question": "جنات کے شریروں کو کیا کہتے ہیں؟", "source": "سوال: جنات کیا ہیں؟ (بہار شریعت، ج1، حصہ1، ص96)"}, {"correct_index": 1, "options": ["وہ کھاتے، پیتے، جیتے، مرتے ہیں", "ان کے یہاں اولاد پیدا ہوتی اور نسل چلتی ہے", "وہ جو شکل چاہیں بن جاتے ہیں", "ان کی عمریں بہت طویل ہوتی ہیں"], "question": "جنات میں توالد و تناسل ہونے کا کیا مطلب بیان کیا گیا ہے؟", "source": "سوال: جنات کیا ہیں؟ (بہار شریعت، ج1، حصہ1، ص96)"}, {"correct_index": 3, "options": ["یہ سب انسان کی طرح ذی عقل ہیں", "ان میں توالد و تناسل ہوتا ہے", "ان کے شریروں کو شیطان کہتے ہیں", "کفر ہے"], "question": "جنات کے وجود کا انکار کرنا یا بدی کی قوت (برائی کی قوت) کا نام جن یا شیطان رکھنا کیسا ہے؟", "source": "سوال: جنات کے وجود کا انکار کرنا کیسا ہے؟ (بہار شریعت، ج1، حصہ1، ص97)"}], "title": "جِن کا بیان"}, {"chapter": 5, "questions": [{"correct_index": 1, "options": ["روح کا مر جانا", "روح کا جسم سے جدا ہو جانا", "روح کا فنا ہو جانا", "روح کا دوسرے بدن میں چلے جانا"], "question": "موت کا معنی کیا ہے؟", "source": "فیضان فرض علوم جلد اول ص 43"}, {"correct_index": 0, "options": ["وہ بد مذہب ہے", "وہ درست عقیدہ رکھتا ہے", "اس کا عقیدہ محض باطل ہے", "اس کا ماننا کفر ہے"], "question": "جو روح کو فنا مانے، اس کے بارے میں کیا فرمایا گیا ہے؟", "source": "فیضان فرض علوم جلد اول ص 43"}, {"correct_index": 2, "options": ["صرف جسم پر", "صرف روح پر", "جسم و روح دونوں پر", "کسی پر بھی نہیں"], "question": "عذابِ قبر کس پر ہو گا؟", "source": "فیضان فرض علوم جلد اول ص 47"}, {"correct_index": 3, "options": ["صرف قبرستان میں", "سوالات نہیں ہوں گے", "صرف دفن کے بعد ہوں گے", "جہاں کہیں ہو، وہیں ہوں گے"], "question": "جس مردے کو قبر میں دفن نہ کیا جائے، اس سے سوالاتِ قبر کہاں ہوں گے؟", "source": "فیضان فرض علوم جلد اول ص 47"}, {"correct_index": 1, "options": ["یہ درست ہے", "اس کا ماننا کفر ہے", "یہ بد مذہبی ہے", "اس میں کوئی حرج نہیں"], "question": "آواگون کے عقیدے کو ماننے کا کیا حکم ہے؟", "source": "فیضان فرض علوم جلد اول ص 44"}], "title": "عالَمِ برزخ اور موت کا بیان"}, {"chapter": 6, "questions": [{"correct_index": 1, "options": ["ملکِ شام", "حرمین شریفین", "کفرستان", "طوافِ کعبہ سے دور کسی جگہ"], "question": "جب سب جگہ کفر کا تسلّط ہو گا تو تمام ابدال اور اولیاء ہجرت کر کے کہاں جائیں گے؟", "source": "فیضان فرض علوم جلد اول ص 54 تا 55 بحوالہ بہار شریعت، ج 1، حصہ 1، ص 124"}, {"correct_index": 0, "options": ["یہ اللہ پاک کا خلیفہ مَہدی ہے، اس کی بات سُنو اور اس کا حکم مانو", "ان سے بیعت نہ کرو", "یہ ابدال میں سے ہیں", "انہیں ملکِ شام لے جاؤ"], "question": "غیب سے آنے والی آواز میں حضرت امام مہدی رَحْمَةُ اللهِ عَلَيْهِ کے بارے میں کیا کہا جائے گا؟", "source": "فیضان فرض علوم جلد اول ص 54 تا 55 بحوالہ بہار شریعت، ج 1، حصہ 1، ص 124"}, {"correct_index": 2, "options": ["حرمین شریفین", "کعبہ شریف", "ملکِ شام", "کفرستان"], "question": "بیعت کے بعد حضرت امام مہدی رَحْمَةُ اللهِ عَلَيْهِ سب کو اپنے ہمراہ لے کر کہاں تشریف لے جائیں گے؟", "source": "فیضان فرض علوم جلد اول ص 54 تا 55 بحوالہ بہار شریعت، ج 1، حصہ 1، ص 124"}, {"correct_index": 3, "options": ["وہ بد مذہب ہے", "اس کا عقیدہ محض باطل ہے", "وہ مسلمان رہتا ہے", "وہ کافر ہے"], "question": "جو حشر (قیامت) کا انکار کرے، اس کا کیا حکم ہے؟", "source": "فیضان فرض علوم جلد اول ص 59"}, {"correct_index": 1, "options": ["صرف روح کا", "روح و جسم دونوں کا", "صرف جسم کا", "کسی کا بھی نہیں"], "question": "حشر کس کا ہو گا؟", "source": "فیضان فرض علوم جلد اول ص 59"}], "title": "قیامت و حشر کا بیان"}, {"chapter": 7, "questions": [{"correct_index": 0, "options": ["جنت و دوزخ حق ہے", "جنت و دوزخ خیالی چیزیں ہیں", "صرف جنت حق ہے", "صرف دوزخ حق ہے"], "question": "جنت و دوزخ کے بارے میں کیا عقیدہ ہے؟", "source": "فیضان فرض علوم جلد اول ص 73"}, {"correct_index": 1, "options": ["وہ مسلمان رہتا ہے", "وہ کافر ہے", "وہ صرف گناہ گار ہے", "اس پر کوئی حکم نہیں"], "question": "جنت و دوزخ کا انکار کرنے والے کے بارے میں کیا حکم ہے؟", "source": "فیضان فرض علوم جلد اول ص 73"}, {"correct_index": 2, "options": ["نہیں، قیامت کے دن بنائی جائیں گی", "ابھی موجود نہیں ہیں", "جی ہاں، اب موجود ہیں", "صرف جنت موجود ہے"], "question": "کیا جنت و دوزخ اب بھی موجود ہیں؟", "source": "فیضان فرض علوم جلد اول ص 73"}, {"correct_index": 3, "options": ["چند سال", "سو سال", "ہزار سال", "ہزارہا سال"], "question": "جنت و دوزخ کو بنے ہوئے کتنا عرصہ ہوا؟", "source": "فیضان فرض علوم جلد اول ص 73"}, {"correct_index": 0, "options": ["یہ درست نہیں، وہ اب موجود ہیں", "یہ بالکل درست ہے", "یہ صرف دوزخ کے بارے میں درست ہے", "یہ صرف جنت کے بارے میں درست ہے"], "question": "یہ کہنا کیسا ہے کہ جنت و دوزخ اس وقت تک مخلوق نہ ہوئیں، قیامت کے دن بنائی جائیں گی؟", "source": "فیضان فرض علوم جلد اول ص 73"}], "title": "جنت و جہنم کا بیان"}, {"chapter": 8, "questions": [{"correct_index": 0, "options": ["جو ہونے والا تھا اور جو جیسا کرنے والا تھا، اللہ پاک نے اپنے علم سے جانا اور وہی لکھ دیا", "انسان کا ہر کام مجبوری سے کرنا", "صرف برائی کا لکھا جانا", "علم الٰہی کے بغیر فیصلہ ہونا"], "question": "تقدیر کسے کہتے ہیں؟", "source": "فیضان فرض علوم جلد اول ص 79"}, {"correct_index": 1, "options": ["جی ہاں، انسان مجبور ہے", "نہیں، اس نے کسی کو مجبور نہیں کر دیا", "صرف زید مجبور ہے", "صرف برائی میں مجبور ہے"], "question": "کیا اللہ پاک کے علم یا لکھ دینے نے انسان کو مجبور کر دیا ہے؟", "source": "فیضان فرض علوم جلد اول ص 79"}, {"correct_index": 2, "options": ["یہود", "نصاریٰ", "مجوس", "مشرک"], "question": "تقدیر کا انکار کرنے والوں کو نبی صَلَّى اللهُ عَلَيْهِ وَالِهِ وَسَلَّمَ نے اس اُمت کا کیا بتایا ہے؟", "source": "فیضان فرض علوم جلد اول ص 79"}, {"correct_index": 3, "options": ["دو", "چار", "پانچ", "تین"], "question": "تقدیر کی کتنی اقسام ہیں؟", "source": "فیضان فرض علوم جلد اول ص 79"}, {"correct_index": 0, "options": ["سبب ہلاکت ہے", "ضروری ہے", "ثواب کا کام ہے", "عام عقلوں کے لیے آسان ہے"], "question": "تقدیر کے معاملات میں زیادہ غور و فکر کرنا کیسا ہے؟", "source": "فیضان فرض علوم جلد اول ص 80"}], "title": "تقدیر کا بیان"}, {"chapter": 9, "title": "ایمان و کفر کا بیان", "questions": [{"question": "ایمان لغت میں کسے کہتے ہیں؟", "options": ["تصدیق کرنے (سچا ماننے) کو", "کسی شے کو چھپانے کو", "زبان سے دعویٰ کرنے کو", "شک کرنے کو"], "correct_index": 0, "source": "سوال: ایمان کسے کہتے ہیں؟ (اسلام کی بنیادی باتیں حصہ سوم ص29)"}, {"question": "اصطلاح میں کسی ایک ضرورتِ دینی کے انکار کو کیا کہتے ہیں؟", "options": ["نفاق", "کفر", "شرک", "بد مذہبی"], "correct_index": 1, "source": "سوال: کفر کے کیا معنیٰ ہیں؟ (اسلام کی بنیادی باتیں حصہ سوم ص29)"}, {"question": "ضروریاتِ دین میں ادنیٰ شک کرنے والے کا کیا حکم ہے؟", "options": ["وہ بد مذہب گمراہ ہوتا ہے", "اس کا کوئی حکم نہیں", "وہ بالیقین کافر ہوتا ہے", "وہ صرف گناہ گار ہوتا ہے"], "correct_index": 2, "source": "سوال: ضروریاتِ دین کے منکر کا کیا حکم ہے؟ (اسلام کی بنیادی باتیں حصہ سوم ص30)"}, {"question": "شرک کے کیا معنیٰ ہیں؟", "options": ["زبان سے اسلام کا دعویٰ اور دل میں انکار", "ضروریاتِ اہلِ سنت کا انکار", "کلمۂ کفر بکنا", "اللہ پاک کے سوا کسی کو واجب الوجود یا مستحقِ عبادت جاننا"], "correct_index": 3, "source": "سوال: شرک کے کیا معنیٰ ہیں؟ (اسلام کی بنیادی باتیں حصہ 3 ص31)"}, {"question": "کیا ایمان و کفر کے درمیان کوئی واسطہ ہے؟", "options": ["نہیں، آدمی یا مسلمان ہو گا یا کافر", "ہاں، تیسری صورت بھی ہے", "صرف بعض لوگوں کے لیے ہے", "معلوم نہیں"], "correct_index": 0, "source": "سوال: کیا ایمان و کفر کے درمیان کوئی واسطہ ہے؟ (فیضانِ فرض علوم جلد اول ص82)"}]}, {"chapter": 10, "title": "صحابۂ کرام عَلَيْهِمُ الرِّضْوَان", "questions": [{"question": "صحابی کسے کہتے ہیں؟", "options": ["جو ولی کے رتبہ کو پہنچ جائے", "جس مسلمان نے نبی کریم صَلَّى اللهُ عَلَيْهِ وَاٰلِهٖ وَسَلَّمَ کو ایمان کی حالت میں دیکھا اور ایمان ہی پر اس کا خاتمہ ہوا", "جو فرشتوں کی طرح معصوم ہو", "جو خلافت کا انکار کرے"], "correct_index": 1, "source": "سوال: صحابی کسے کہتے ہیں؟ (فیضانِ فرض علوم جلد اول ص91)"}, {"question": "کیا کوئی ولی کسی صحابی کے رتبہ کو پہنچ سکتا ہے؟", "options": ["ہاں، بڑے مرتبے والا ولی پہنچ سکتا ہے", "صرف بعض ولی پہنچ سکتے ہیں", "نہیں، کوئی ولی کتنے ہی بڑے مرتبے کا ہو، کسی صحابی کے رتبہ کو نہیں پہنچتا", "معلوم نہیں"], "correct_index": 2, "source": "سوال: کیا کوئی ولی کسی صحابی کے رتبہ کو پہنچ سکتا ہے؟ (فیضانِ فرض علوم جلد اول ص92)"}, {"question": "بعدِ انبیا و مرسلین تمام مخلوقات سے افضل کون ہیں؟", "options": ["عمر فاروقِ اعظم", "عثمانِ غنی", "مولیٰ علی رَضِىَ اللهُ عَنْهُ", "صدیقِ اکبر"], "correct_index": 3, "source": "سوال: صحابۂ کرام عَلَيْهِمُ الرِّضْوَان میں افضلیت کی کیا ترتیب ہے؟ (بہارِ شریعت، ج1، حصہ1، ص241)"}, {"question": "کیا تمام صحابہ جنّتی ہیں؟", "options": ["جی ہاں! تمام صحابۂ کرام جنّتی ہیں", "نہیں، صرف بعض جنّتی ہیں", "صرف عشرۂ مبشرہ جنّتی ہیں", "معلوم نہیں"], "correct_index": 0, "source": "سوال: کیا تمام صحابہ جنّتی ہیں؟ (فیضانِ فرض علوم جلد اول ص92)"}, {"question": "حضرت مولیٰ علی کے بعد چھ مہینے کے لیے خلیفہ کون ہوئے؟", "options": ["حضرت امیر معاویہ رَضِىَ اللهُ عَنْهُ", "حضرت امام حسن مجتبیٰ رَضِىَ اللهُ عَنْهُ", "حضرت عثمانِ غنی رَضِىَ اللهُ عَنْهُ", "حضرت ابو بکر صدیق رَضِىَ اللهُ عَنْهُ"], "correct_index": 1, "source": "سوال: خلفائے راشدین سے کون مراد ہیں؟ (فیضانِ فرض علوم جلد اول ص95)"}]}]};
+const FINAL_LEVEL = 11;
+const FINAL_PASS = 7;
+const STORE_KEY = "farzuloom_hissa01_quiz_v1";
+
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {levels:{},final:null}; }
+  catch(e){ return {levels:{},final:null}; }
+}
+function saveProgress(p){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(p)); }catch(e){}
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    const t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+function starsFor(score,total){
+  const r = total ? score/total : 0;
+  if(r>=1) return 3;
+  if(r>=0.8) return 2;
+  if(r>=0.6) return 1;
+  return 0;
+}
+function starsHtml(n){
+  let h="";
+  for(let i=1;i<=3;i++) h += '<span class="'+(i<=n?"on":"")+'">★</span>';
+  return h;
+}
+function finalQuestions(){
+  return DATA.chapters.map(function(ch){
+    const idx = (ch.chapter*2+1) % ch.questions.length;
+    const q = ch.questions[idx];
+    return {question:q.question,options:q.options,correct_index:q.correct_index,
+            source:q.source,chapterTitle:ch.title};
+  });
+}
+let session = null;
+function levelTitle(level){
+  if(level===FINAL_LEVEL) return "پوری کتاب کا کوئز ٹیسٹ";
+  return DATA.chapters[level-1].title;
+}
+function renderHome(){
+  session = null;
+  const p = loadProgress();
+  let rows = "";
+  DATA.chapters.forEach(function(ch){
+    const rec = p.levels[ch.chapter];
+    rows += "<tr><td>"+esc(ch.title)+"</td>"+
+      '<td class="num">'+(rec ? rec.best+" / 5" : "ابھی ٹیسٹ نہیں دیا")+"</td>"+
+      '<td class="num">'+(rec ? starsHtml(rec.stars) : "—")+"</td></tr>";
+  });
+  const fin = p.final;
+  rows += "<tr><td><strong>پوری کتاب کا کوئز ٹیسٹ</strong></td>"+
+    '<td class="num">'+(fin ? fin.best+" / 10" : "ابھی نہیں دیا")+"</td>"+
+    '<td class="num">'+(fin ? (fin.passed ? "پاس" : "دوبارہ کوشش") : "—")+"</td></tr>";
+  document.getElementById("app").innerHTML =
+    '<section class="card center">'+
+      '<span class="chip">کوئز ٹیسٹ</span>'+
+      "<h2>سبق پڑھیں، پھر کوئز ٹیسٹ پاس کریں</h2>"+
+      "<p>ہر سبق کا کوئز ٹیسٹ کتاب میں اسی سبق کے آخر میں دیے گئے سبز بٹن سے کھلے گا۔ "+
+      "اگلا سبق بھی کتاب سے ہی پڑھ کر کھولیں۔ پوری کتاب کا کوئز ٹیسٹ کتاب کے آخری صفحے سے کھلے گا۔</p>"+
+    "</section>"+
+    '<section class="card">'+
+      "<h2>آپ کی کامیابی</h2>"+
+      "<table><thead><tr><th>سبق</th><th class=\"num\">بہترین نمبر</th><th class=\"num\">ستارے</th></tr></thead>"+
+      "<tbody>"+rows+"</tbody></table>"+
+      '<p class="muted">آپ کی کامیابی اسی موبائل میں محفوظ رہتی ہے، کوئی لاگ اِن یا پاس ورڈ نہیں ہے۔</p>'+
+    "</section>";
+  window.scrollTo(0,0);
+}
+function startLevel(level){
+  const isFinal = level===FINAL_LEVEL;
+  const raw = isFinal ? finalQuestions()
+    : DATA.chapters[level-1].questions.map(function(q){
+        return {question:q.question,options:q.options,correct_index:q.correct_index,
+                source:q.source,chapterTitle:DATA.chapters[level-1].title};
+      });
+  const questions = raw.map(function(q){
+    return {
+      question:q.question, source:q.source, chapterTitle:q.chapterTitle,
+      options: shuffle(q.options.map(function(text,i){
+        return {text:text, correct:i===q.correct_index};
+      }))
+    };
+  });
+  session = {level:level,isFinal:isFinal,questions:questions,index:0,score:0,answered:false};
+  renderQuestion();
+}
+function renderQuestion(){
+  const s = session;
+  const q = s.questions[s.index];
+  const total = s.questions.length;
+  const pct = Math.round((s.index/total)*100);
+  let opts = "";
+  q.options.forEach(function(o,i){
+    opts += '<button class="option" data-i="'+i+'" onclick="answer('+i+')">'+esc(o.text)+"</button>";
+  });
+  document.getElementById("app").innerHTML =
+    '<section class="card">'+
+      '<div class="qmeta"><span class="chip">'+(s.isFinal ? "پوری کتاب کا کوئز ٹیسٹ" : "سبق "+s.level+" کا کوئز ٹیسٹ")+"</span>"+
+      '<span class="muted">سوال '+(s.index+1)+" از "+total+"</span></div>"+
+      "<h2>"+esc(levelTitle(s.level))+"</h2>"+
+      (s.isFinal ? '<p class="muted">'+esc(q.chapterTitle)+"</p>" : "")+
+      '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
+      '<div class="question">'+esc(q.question)+"</div>"+
+      opts+
+      '<div class="feedback" id="feedback"></div>'+
+      '<div id="nextBox"></div>'+
+    "</section>";
+  window.scrollTo(0,0);
+}
+function answer(i){
+  const s = session;
+  if(!s || s.answered) return;
+  s.answered = true;
+  const q = s.questions[s.index];
+  const chosen = q.options[i];
+  const buttons = document.querySelectorAll(".option");
+  buttons.forEach(function(btn,idx){
+    btn.disabled = true;
+    if(q.options[idx].correct) btn.classList.add("correct");
+    else if(idx===i) btn.classList.add("wrong");
+  });
+  if(chosen.correct) s.score++;
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback show " + (chosen.correct ? "ok" : "no");
+  fb.innerHTML =
+    '<div class="verdict">'+(chosen.correct ? "ماشاء اللہ! درست جواب" : "غلط جواب، درست جواب سبز رنگ میں دکھایا گیا ہے")+"</div>"+
+    '<div class="source">حوالہ: '+esc(q.source)+"</div>";
+  const last = s.index === s.questions.length-1;
+  document.getElementById("nextBox").innerHTML =
+    '<button class="btn btn-primary" onclick="nextQuestion()">'+(last ? "نتیجہ دیکھیں" : "اگلا سوال")+"</button>";
+}
+function nextQuestion(){
+  const s = session;
+  if(!s) return;
+  if(s.index < s.questions.length-1){
+    s.index++; s.answered = false; renderQuestion();
+  }else{
+    renderResult();
+  }
+}
+function renderResult(){
+  const s = session;
+  const total = s.questions.length;
+  const stars = starsFor(s.score,total);
+  const p = loadProgress();
+  if(s.isFinal){
+    const prev = p.final;
+    p.final = {
+      best: Math.max(prev ? prev.best : 0, s.score),
+      passed: (prev && prev.passed) || s.score>=FINAL_PASS,
+      lastScore: s.score,
+      date: new Date().toISOString()
+    };
+  }else{
+    const prev = p.levels[s.level];
+    p.levels[s.level] = {
+      best: Math.max(prev ? prev.best : 0, s.score),
+      stars: Math.max(prev ? prev.stars : 0, stars),
+      attempts: (prev ? prev.attempts : 0)+1,
+      lastScore: s.score
+    };
+  }
+  saveProgress(p);
+  let html =
+    '<section class="card center">'+
+      '<span class="chip">'+(s.isFinal ? "پوری کتاب کا کوئز ٹیسٹ" : "سبق "+s.level+" کا کوئز ٹیسٹ")+"</span>"+
+      "<h2>"+esc(levelTitle(s.level))+"</h2>"+
+      '<div class="score-big">'+s.score+" / "+total+"</div>"+
+      '<div class="score-line">آپ نے '+total+" میں سے "+s.score+" نمبر لیے</div>"+
+      '<div class="stars">'+starsHtml(stars)+"</div>";
+  if(s.isFinal){
+    if(s.score>=FINAL_PASS){
+      html += "<p>مبارک ہو! آپ نے پوری کتاب کا کوئز ٹیسٹ پاس کر لیا ہے۔ پاس ہونے کے لیے "+total+" میں سے "+FINAL_PASS+" نمبر ضروری تھے۔</p>"+
+        '<p class="muted">سرٹیفکیٹ کے لیے اپنا نام لکھیں:</p>'+
+        '<input type="text" id="certName" placeholder="اپنا نام یہاں لکھیں" maxlength="60">'+
+        '<button class="btn btn-primary" onclick="makeCertificate()">سرٹیفکیٹ بنائیں</button>'+
+        '<div id="certBox"></div>';
+    }else{
+      html += "<p>پاس ہونے کے لیے "+total+" میں سے "+FINAL_PASS+" نمبر ضروری ہیں۔ کتاب دوبارہ پڑھ کر پھر ٹیسٹ دیں، اللہ پاک آسانی فرمائے۔</p>";
+    }
+  }else{
+    html += "<p>"+(s.score===total ? "ماشاء اللہ! تمام جواب درست ہیں۔" :
+      s.score>=3 ? "بہت خوب! سبق اچھی طرح یاد ہو گیا ہے۔" :
+      "کوئی بات نہیں، سبق ایک مرتبہ پھر پڑھ کر دوبارہ کوشش کریں۔")+"</p>"+
+      "<p><strong>اگلا سبق کتاب سے پڑھیں</strong> اور اس کے آخر میں دیے گئے کوئز بٹن سے اگلا کوئز ٹیسٹ کھولیں۔</p>";
+  }
+  html +=
+      '<button class="btn btn-soft no-print" onclick="startLevel('+s.level+')">'+
+        (s.isFinal ? "ٹیسٹ دوبارہ دیں" : "یہی سبق کا ٹیسٹ دوبارہ دیں")+"</button>"+
+      '<button class="btn btn-soft no-print" onclick="renderHome()">میری کامیابی دیکھیں</button>'+
+    "</section>";
+  document.getElementById("app").innerHTML = html;
+  window.scrollTo(0,0);
+}
+function makeCertificate(){
+  const s = session;
+  const input = document.getElementById("certName");
+  const name = (input.value || "").trim();
+  if(!name){ input.focus(); input.placeholder = "پہلے اپنا نام لکھیں"; return; }
+  const p = loadProgress();
+  if(p.final){ p.final.name = name; saveProgress(p); }
+  const date = new Date().toLocaleDateString("ur-PK",{day:"numeric",month:"long",year:"numeric"});
+  let rows = "";
+  DATA.chapters.forEach(function(ch){
+    const rec = p.levels[ch.chapter];
+    rows += "<tr><td>"+esc(ch.title)+"</td>"+
+      '<td class="num">'+(rec ? rec.best+" / 5" : "—")+"</td>"+
+      '<td class="num">'+(rec ? starsHtml(rec.stars) : "—")+"</td></tr>";
+  });
+  document.getElementById("certBox").innerHTML =
+    '<div class="cert">'+
+      '<div class="brand">دعوتِ اسلامی فرض علوم</div>'+
+      "<h2>سرٹیفکیٹ</h2>"+
+      '<div class="gold-line"></div>'+
+      "<p>تصدیق کی جاتی ہے کہ</p>"+
+      '<div class="name">'+esc(name)+"</div>"+
+      "<p>نے <strong>کتاب العقائد</strong> (نصاب مسائلِ نماز، حصہ اول) کا پوری کتاب کا کوئز ٹیسٹ پاس کیا۔</p>"+
+      '<div class="cert-score">'+s.score+" / "+s.questions.length+"</div>"+
+      '<div class="score-line">آپ نے '+s.questions.length+" میں سے "+s.score+" نمبر لیے</div>"+
+      '<p class="muted">تاریخ: '+esc(date)+"</p>"+
+      '<div class="gold-line"></div>'+
+      "<table><thead><tr><th>سبق</th><th class=\"num\">بہترین نمبر</th><th class=\"num\">ستارے</th></tr></thead>"+
+      "<tbody>"+rows+"</tbody></table>"+
+    "</div>"+
+    '<button class="btn btn-primary no-print" onclick="window.print()">سرٹیفکیٹ محفوظ / پرنٹ کریں</button>';
+  document.getElementById("certBox").scrollIntoView({behavior:"smooth"});
+}
+(function init(){
+  const params = new URLSearchParams(window.location.search);
+  const level = parseInt(params.get("level"),10);
+  if(level>=1 && level<=FINAL_LEVEL) startLevel(level);
+  else renderHome();
+})();
+</script>
+</body>
+</html>
