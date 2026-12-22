@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوتِ اسلامی فرض علوم — طہارت کوئز</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --green:#0b6e3f;--green-dark:#074d2c;--green-deep:#053d22;
+    --green-light:#e7f4ec;--green-mid:#cdeedd;--gold:#c9a227;
+    --ink:#1c2b22;--muted:#5a6d61;--red:#b3261e;--red-bg:#fdecea;
+    --card:#ffffff;--line:#d8e6dc;
+  }
+  body{
+    font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;
+    background:linear-gradient(180deg,#eaf5ee 0%,#f7fbf8 55%,#ffffff 100%);
+    color:var(--ink);min-height:100vh;line-height:2;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px 48px}
+  header{
+    background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 70%,var(--green-deep) 100%);
+    color:#fff;text-align:center;padding:26px 16px 20px;border-bottom:4px solid var(--gold);
+    border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(7,77,44,.25);
+  }
+  header .brand{font-size:15px;opacity:.92}
+  header h1{font-size:32px;line-height:1.9;font-weight:700}
+  header .sub{font-size:15px;opacity:.9}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px 18px;margin-top:18px;box-shadow:0 4px 14px rgba(7,77,44,.08);
+  }
+  .chip{
+    display:inline-block;background:var(--green-light);color:var(--green-dark);
+    border:1px solid var(--green-mid);border-radius:999px;padding:0 14px;font-size:14px;
+  }
+  h2{font-size:23px;line-height:2;color:var(--green-dark)}
+  p{font-size:17px}
+  .muted{color:var(--muted);font-size:15px}
+  .btn{
+    display:block;width:100%;border:none;cursor:pointer;text-align:center;
+    font-family:inherit;font-size:18px;line-height:2.1;border-radius:14px;
+    padding:8px 16px;margin-top:14px;transition:transform .08s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(11,110,63,.35)}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-soft{background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid)}
+  .progress-track{height:10px;background:var(--green-light);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#159a58);border-radius:999px;transition:width .35s ease}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .question{font-size:21px;line-height:2.15;margin:12px 0 6px;font-weight:600}
+  .option{
+    display:block;width:100%;text-align:right;font-family:inherit;font-size:18px;line-height:2.05;
+    background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 16px;margin-top:10px;cursor:pointer;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .option:hover{border-color:var(--green)}
+  .option:disabled{cursor:default;opacity:1}
+  .option.correct{background:var(--green-light);border-color:var(--green);color:var(--green-deep);font-weight:700}
+  .option.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  .feedback{border-radius:14px;padding:10px 16px;margin-top:16px;font-size:16px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-light);border:1px solid var(--green-mid)}
+  .feedback.no{background:var(--red-bg);border:1px solid #f3c2bf}
+  .feedback .verdict{font-size:19px;font-weight:700}
+  .feedback.ok .verdict{color:var(--green-dark)}
+  .feedback.no .verdict{color:var(--red)}
+  .source{color:var(--muted);font-size:14.5px;margin-top:2px}
+  .score-big{font-size:44px;line-height:1.6;color:var(--green-dark);text-align:center;font-weight:700}
+  .stars{text-align:center;font-size:34px;letter-spacing:6px;color:#d8d8d8;line-height:1.6}
+  .stars .on{color:var(--gold)}
+  .center{text-align:center}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;line-height:1.95}
+  th{color:var(--green-dark);background:var(--green-light)}
+  td.num,th.num{text-align:center;white-space:nowrap}
+  input[type="text"]{
+    width:100%;font-family:inherit;font-size:18px;line-height:2;padding:6px 14px;margin-top:10px;
+    border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-align:center;
+  }
+  input[type="text"]:focus{outline:none;border-color:var(--green)}
+  .cert{
+    border:3px double var(--green);border-radius:18px;padding:26px 20px;text-align:center;
+    background:linear-gradient(180deg,#ffffff,#f2faf5);margin-top:18px;
+  }
+  .cert .brand{color:var(--green-dark);font-size:16px}
+  .cert h2{font-size:27px}
+  .cert .name{font-size:26px;font-weight:700;color:var(--green-deep);line-height:2.1}
+  .cert .gold-line{height:3px;background:var(--gold);border-radius:99px;margin:10px auto;width:55%}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px;line-height:2}
+  @media print{
+    body{background:#fff}
+    header,.no-print{display:none!important}
+    .card{box-shadow:none;border:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">دعوتِ اسلامی فرض علوم</div>
+  <h1>طہارت</h1>
+  <div class="sub">حصہ دوم — سبق وار کوئز ٹیسٹ</div>
+</header>
+<div class="wrap">
+  <main id="app"></main>
+  <footer>نصاب مسائلِ نماز (سوالاً جواباً) — حصہ دوم<br>دعوتِ اسلامی فرض علوم</footer>
+</div>
+
+<script>
+"use strict";
+const DATA = {"hissa": 2, "title": "طہارت", "branding": "دعوتِ اسلامی فرض علوم", "total_questions": 20, "chapters": [{"chapter": 1, "questions": [{"correct_index": 1, "options": ["چار", "چھ", "پانچ", "سات"], "question": "نماز کی شرائط کتنی ہیں؟", "source": "سوال: نماز کی شرائط کتنی اور کون کون سی ہیں؟ جواب: نماز کی 6 شرائط ہیں: (۱) طہارت (۲) ستر عورت (۳) استقبالِ قبلہ (۴) وقت (۵) نیت (۶) تکبیرِ تحریمہ"}, {"correct_index": 2, "options": ["صرف نمازی کے بدن کا پاک ہونا", "صرف نمازی کے لباس کا پاک ہونا", "نمازی کا بدن، لباس اور جس جگہ نماز پڑھ رہا ہے اس جگہ کا ہر قسم کی نجاست سے پاک ہونا", "صرف نماز کی جگہ کا پاک ہونا"], "question": "طہارت سے کیا مراد ہے؟", "source": "سوال: طہارت سے کیا مراد ہے؟ (نماز کے احکام، ص 193)"}, {"correct_index": 1, "options": ["تین", "چار", "پانچ", "چھ"], "question": "وضو کے فرائض کتنے ہیں؟", "source": "سوال: وضو کے کتنے اور کون سے فرائض ہیں؟ مختصر وضاحت بھی کیجئے۔ جواب: وضو کے چار فرائض ہیں"}, {"correct_index": 3, "options": ["صرف بھیگ جانا", "پانی کو تیل کی طرح چپڑ لینا", "ایک قطرہ بہہ جانا", "اس عضو کے ہر حصہ پر کم از کم دو قطرے پانی بہہ جائے"], "question": "کسی عضو کو دھونے کے کیا معنیٰ ہیں؟", "source": "سوال: کسی عضو کو دھونے کے کیا معنیٰ ہیں؟ (نماز کے احکام، ص 15)"}, {"correct_index": 1, "options": ["ایک شرط", "دو شرطیں", "تین شرطیں", "چار شرطیں"], "question": "نیند سے وضو ٹوٹنے کی کتنی شرطیں ہیں؟", "source": "سوال: نیند سے وضو ٹوٹنے کی کتنی شرطیں ہیں؟ جواب: نیند سے وُضو ٹوٹنے کی دو شَرطیں ہیں (نماز کے احکام، ص 35)"}], "title": "نماز کی شرط \"طہارت\" اور مسائلِ وضو"}, {"chapter": 2, "questions": [{"correct_index": 1, "options": ["دو: کلی کرنا اور ناک میں پانی چڑھانا", "تین: کلی کرنا، ناک میں پانی چڑھانا، تمام ظاہری بدن پر پانی بہانا", "چار: کلی، ناک میں پانی، سر کا مسح، تمام بدن پر پانی بہانا", "پانچ: کلی، ناک میں پانی، وضو، تمام بدن پر پانی، غرغرہ"], "question": "غُسل کے فرائض کتنے اور کون کون سے ہیں؟", "source": "سوال: غُسل کے کتنے اور کون کون سے فرائض ہیں؟ (نماز کے احکام، ص 102 تا 104)"}, {"correct_index": 1, "options": ["صرف ناک کی نوک تک", "جہاں تک نرم جگہ ہے یعنی سخت ہڈی کے شروع تک", "صرف نتھ کے چھید تک", "ناک کے بالوں تک ہی کافی ہے"], "question": "ناک میں پانی چڑھانے میں کہاں تک دُھلنا لازمی ہے؟", "source": "سوال: غُسل کے کتنے اور کون کون سے فرائض ہیں؟ (2) ناک میں پانی چڑھانا (نماز کے احکام، ص 102 تا 104)"}, {"correct_index": 1, "options": ["ہر صورت چوٹی کھولنا ضروری ہے", "صرف جڑ تر کر لینا ضروری ہے، کھولنا ضروری نہیں، ہاں چوٹی اتنی سخت گُندھی ہو کہ بے کھولے جڑیں تر نہ ہوں تو کھولنا ضروری ہے", "چوٹی پر پانی بہانا ضروری نہیں", "صرف چوٹی کی نوک تر کر لینا کافی ہے"], "question": "اگر عورت کی چوٹی گُندھی ہو تو غسل میں کیا ضروری ہے؟", "source": "سوال: جسم کی بعض جگہیں ایسی ہیں کہ پانی پہنچانے میں احتیاط نہ کی جائے تو وہ سوکھی رہ جانے کی وجہ سے غسل نہیں ہوتا، ان کی نشاندہی فرما دیجئے۔ نکتہ (2) (نماز کے احکام صفحہ 104 تا 106)"}, {"correct_index": 2, "options": ["پٹی کھولنا ہر صورت فرض ہے", "غسل چھوڑ دیا جائے", "پٹی پر ہی مسح کر لینا کافی ہے", "صرف وضو کافی ہے، غسل ضروری نہیں"], "question": "زخم پر پٹی بندھی ہو اور اسے کھولنے میں نقصان یا حرج ہو تو کیا حکم ہے؟", "source": "سوال: کسی جگہ زخم پر پٹی بندھی ہوئی ہو تو وضو و غسل کرتے وقت کیا اسے کھولنا ضروری ہے؟ (نماز کے احکام، ص 106-107)"}, {"correct_index": 2, "options": ["3 اسباب، ان میں سے ایک حیض سے فارغ ہونا ہے", "4 اسباب، ان میں سے ایک احتلام ہے", "5 اسباب، ان میں سے ایک نفاس سے فارغ ہونا ہے", "6 اسباب، ان میں سے ایک زکام ہونا ہے"], "question": "غسل فرض ہونے کے اسباب کتنے ہیں اور ان میں سے ایک کون سا ہے؟", "source": "سوال: غسل فرض ہونے کے کتنے اور کون کون سے اَسباب ہیں؟ نکتہ (5) (نماز کے احکام ص 107-108)"}], "title": "مسائلِ غسل اور مرد و عورت کے غسل کی احتیاطیں"}, {"chapter": 3, "questions": [{"correct_index": 1, "options": ["دو فرائض ہیں: نیت اور سارے منہ پر ہاتھ پھیرنا", "تین فرائض ہیں: (1) نیت (2) سارے منہ پر ہاتھ پھیرنا (3) کہنیوں سمیت دونوں ہاتھوں کا مسح کرنا", "چار فرائض ہیں: نیت، منہ کا مسح، سر کا مسح اور پاؤں کا مسح", "ایک فرض ہے: صرف نیت"], "question": "تَیَمُّم کے کتنے اور کون کون سے فرائض ہیں؟", "source": "سوال: تَیَمُّم کے کتنے اور کون کون سے فرائض ہیں؟ (نماز کے احکام، ص 126)"}, {"correct_index": 2, "options": ["سر کا مسح ہے، پاؤں کا نہیں", "پاؤں کا مسح ہے، سر کا نہیں", "تَیَمُّم میں سر اور پاؤں کا مسح نہیں ہے", "دونوں کا مسح فرض ہے"], "question": "تَیَمُّم میں سر اور پاؤں کے مسح کا کیا حکم بیان ہوا ہے؟", "source": "سوال: تَیَمُّم کرنے کا طریقہ بیان کیجیے۔ (نماز کے احکام، ص 128)"}, {"correct_index": 0, "options": ["تَیَمُّم کر کے نماز پڑھ لے پھر وضو یا غسل کر کے نماز کا اعادہ کرنا (دہرانا) لازم ہے", "نماز چھوڑ دے", "وضو کر کے قضا نماز پڑھے، اعادہ لازم نہیں", "تَیَمُّم کر کے نماز پڑھ لے، اعادہ لازم نہیں"], "question": "وقت اتنا تنگ ہو گیا کہ وضو یا غسل کرے گا تو نماز قضا ہو جائے گی، تو کیا کرے؟", "source": "سوال: کن صورتوں میں تَیَمُّم کرنا جائز ہوتا ہے؟ (نماز کے احکام، ص 131-134)"}, {"correct_index": 3, "options": ["جب ان پر غُبار ہو", "جب ان پر غُبار نہ ہو", "جب وہ گھر کی دیوار ہو", "اگر ان پر کسی ایسی چیز کا جِرم (یعنی جسم یا تہ) ہو جو جنسِ زمین سے نہیں مثلاً کانچ کا جِرم ہو تو تَیَمُّم جائز نہیں"], "question": "پکّی اینٹ، چینی یا مٹی کے برتن سے تَیَمُّم کب جائز نہیں؟", "source": "سوال: کن چیزوں سے تَیَمُّم کیا جا سکتا ہے؟ (نماز کے احکام، ص 129-131)"}, {"correct_index": 1, "options": ["صرف پانی ملنے سے ٹوٹتا ہے، وضو ٹوٹنے سے نہیں", "(1) جن صورتوں میں وضو ٹوٹ جاتا ہے یا غسل فرض ہو جاتا ہے ان سے تَیَمُّم بھی ٹوٹ جاتا ہے۔ (2) پانی پر قادر ہونے سے بھی تَیَمُّم ٹوٹ جاتا ہے", "صرف غسل فرض ہونے سے ٹوٹتا ہے", "تَیَمُّم کبھی نہیں ٹوٹتا"], "question": "کن صورتوں میں تَیَمُّم ٹوٹ جاتا ہے؟", "source": "سوال: کن صورتوں میں تَیَمُّم ٹوٹ جاتا ہے؟ (نماز کے احکام، صفحہ 134)"}], "title": "مسائلِ تیمم"}, {"chapter": 4, "questions": [{"correct_index": 1, "options": ["سنت ہے", "فرض ہے", "مستحب ہے", "مُعاف ہے"], "question": "اگر نجاستِ غلیظہ کپڑے یا بدن پر ایک دِرہم سے زیادہ لگ جائے تو اس کا پاک کرنا کیا ہے؟", "source": "سوال: نجاستِ غلیظہ کتنی مقدار میں لباس یا بدن پر لگ جائے تو اس کا دور کرنا فرض، واجب اور سنت ہوتا ہے؟ (کپڑے پاک کرنے کا طریقہ، ص4)"}, {"correct_index": 0, "options": ["ساڑھے چار ماشہ (یعنی 4.374 گرام)", "ایک ماشہ", "پانچ روپے کے سکّے کے برابر", "چوتھائی حصہ"], "question": "نجاستِ غلیظہ اگر گاڑھی ہو مثلاً پاخانہ، لید وغیرہ تو دِرہم سے مُراد وزن میں کتنا ہے؟", "source": "سوال: نجاستِ غلیظہ کے دلدار یا رقیق ہونے کے اعتبار سے درہم کا اندازہ کیسے کیا جائے گا؟ (کپڑے پاک کرنے کا طریقہ، ص5)"}, {"correct_index": 2, "options": ["بغیر پاک کیے نماز نہ ہوگی", "نماز مکروہِ تحریمی ہوگی", "مُعاف ہے اس صورت میں نماز ہو جائے گی", "دور کرنا فرض ہے"], "question": "نجاستِ خفیفہ کپڑے کے جس حصّے یا بدن کے جس عُضو میں لگی ہو، اس کی چوتھائی سے کم ہو تو کیا حکم ہے؟", "source": "سوال: نجاستِ خفیفہ کا کیا حکم ہے؟ (بہارِ شریعت، حصہ 2، ج1، ص389، کپڑے پاک کرنے کا طریقہ، ص7)"}, {"correct_index": 1, "options": ["وہ تمام نجاستِ خفیفہ ہو جائے گی", "وہ تمام نجاستِ غلیظہ ہو جائے گی", "وہ پاک ہو جائے گی", "چوتھائی سے کم ہو تو مُعاف ہوگی"], "question": "نجاستِ خفیفہ اگر نجاستِ غلیظہ میں مل جائے تو کیا حکم لگے گا؟", "source": "سوال: کتنی مقدار میں نجاستِ غلیظہ یا خفیفہ میں سے کوئی کسی پتلی چیز مثلاً پانی یا دودھ میں گر جائے تو اسے ناپاک کر دے گی؟ نیز نجاستِ خفیفہ، غلیظہ باہم آپس میں مِل جائیں تو کس نجاست کا حکم لگے گا؟ (کپڑے پاک کرنے کا طریقہ، ص10)"}, {"correct_index": 2, "options": ["ایک مرتبہ دھونے سے، گنتی کی کوئی شرط نہیں", "صرف پانی کے چھینٹے مار دینے سے", "تین مرتبہ دھونے اور تینوں مرتبہ بقوت (یعنی پوری طاقت سے) نچوڑنے سے", "دھونے کے بعد ہر مرتبہ سکھانے سے"], "question": "اگر نجاست رقیق (یعنی پتلی جیسے پیشاب وغیرہ) ہو تو کپڑا کیسے پاک ہو گا؟", "source": "سوال: کپڑے پاک کرنے کے طریقے بیان کیجیے۔ (کپڑے پاک کرنے کا طریقہ، ص26)"}], "title": "نجاستوں کے احکام"}]};
+const FINAL_LEVEL = 5;
+const FINAL_PASS = 3;
+const STORE_KEY = "farzuloom_hissa02_quiz_v1";
+
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {levels:{},final:null}; }
+  catch(e){ return {levels:{},final:null}; }
+}
+function saveProgress(p){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(p)); }catch(e){}
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    const t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+function starsFor(score,total){
+  const r = total ? score/total : 0;
+  if(r>=1) return 3;
+  if(r>=0.8) return 2;
+  if(r>=0.6) return 1;
+  return 0;
+}
+function starsHtml(n){
+  let h="";
+  for(let i=1;i<=3;i++) h += '<span class="'+(i<=n?"on":"")+'">★</span>';
+  return h;
+}
+function finalQuestions(){
+  return DATA.chapters.map(function(ch){
+    const idx = (ch.chapter*2+1) % ch.questions.length;
+    const q = ch.questions[idx];
+    return {question:q.question,options:q.options,correct_index:q.correct_index,
+            source:q.source,chapterTitle:ch.title};
+  });
+}
+let session = null;
+function levelTitle(level){
+  if(level===FINAL_LEVEL) return "پوری کتاب کا کوئز ٹیسٹ";
+  return DATA.chapters[level-1].title;
+}
+function renderHome(){
+  session = null;
+  const p = loadProgress();
+  let rows = "";
+  DATA.chapters.forEach(function(ch){
+    const rec = p.levels[ch.chapter];
+    rows += "<tr><td>"+esc(ch.title)+"</td>"+
+      '<td class="num">'+(rec ? rec.best+" / 5" : "ابھی ٹیسٹ نہیں دیا")+"</td>"+
+      '<td class="num">'+(rec ? starsHtml(rec.stars) : "—")+"</td></tr>";
+  });
+  const fin = p.final;
+  rows += "<tr><td><strong>پوری کتاب کا کوئز ٹیسٹ</strong></td>"+
+    '<td class="num">'+(fin ? fin.best+" / 4" : "ابھی نہیں دیا")+"</td>"+
+    '<td class="num">'+(fin ? (fin.passed ? "پاس" : "دوبارہ کوشش") : "—")+"</td></tr>";
+  document.getElementById("app").innerHTML =
+    '<section class="card center">'+
+      '<span class="chip">کوئز ٹیسٹ</span>'+
+      "<h2>سبق پڑھیں، پھر کوئز ٹیسٹ پاس کریں</h2>"+
+      "<p>ہر سبق کا کوئز ٹیسٹ کتاب میں اسی سبق کے آخر میں دیے گئے سبز بٹن سے کھلے گا۔ "+
+      "اگلا سبق بھی کتاب سے ہی پڑھ کر کھولیں۔ پوری کتاب کا کوئز ٹیسٹ کتاب کے آخری صفحے سے کھلے گا۔</p>"+
+    "</section>"+
+    '<section class="card">'+
+      "<h2>آپ کی کامیابی</h2>"+
+      "<table><thead><tr><th>سبق</th><th class=\"num\">بہترین نمبر</th><th class=\"num\">ستارے</th></tr></thead>"+
+      "<tbody>"+rows+"</tbody></table>"+
+      '<p class="muted">آپ کی کامیابی اسی موبائل میں محفوظ رہتی ہے، کوئی لاگ اِن یا پاس ورڈ نہیں ہے۔</p>'+
+    "</section>";
+  window.scrollTo(0,0);
+}
+function startLevel(level){
+  const isFinal = level===FINAL_LEVEL;
+  const raw = isFinal ? finalQuestions()
+    : DATA.chapters[level-1].questions.map(function(q){
+        return {question:q.question,options:q.options,correct_index:q.correct_index,
+                source:q.source,chapterTitle:DATA.chapters[level-1].title};
+      });
+  const questions = raw.map(function(q){
+    return {
+      question:q.question, source:q.source, chapterTitle:q.chapterTitle,
+      options: shuffle(q.options.map(function(text,i){
+        return {text:text, correct:i===q.correct_index};
+      }))
+    };
+  });
+  session = {level:level,isFinal:isFinal,questions:questions,index:0,score:0,answered:false};
+  renderQuestion();
+}
+function renderQuestion(){
+  const s = session;
+  const q = s.questions[s.index];
+  const total = s.questions.length;
+  const pct = Math.round((s.index/total)*100);
+  let opts = "";
+  q.options.forEach(function(o,i){
+    opts += '<button class="option" data-i="'+i+'" onclick="answer('+i+')">'+esc(o.text)+"</button>";
+  });
+  document.getElementById("app").innerHTML =
+    '<section class="card">'+
+      '<div class="qmeta"><span class="chip">'+(s.isFinal ? "پوری کتاب کا کوئز ٹیسٹ" : "سبق "+s.level+" کا ٹیسٹ")+"</span>"+
+      '<span class="muted">سوال '+(s.index+1)+" از "+total+"</span></div>"+
+      "<h2>"+esc(levelTitle(s.level))+"</h2>"+
+      (s.isFinal ? '<p class="muted">'+esc(q.chapterTitle)+"</p>" : "")+
+      '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
+      '<div class="question">'+esc(q.question)+"</div>"+
+      opts+
+      '<div class="feedback" id="feedback"></div>'+
+      '<div id="nextBox"></div>'+
+    "</section>";
+  window.scrollTo(0,0);
+}
+function answer(i){
+  const s = session;
+  if(!s || s.answered) return;
+  s.answered = true;
+  const q = s.questions[s.index];
+  const chosen = q.options[i];
+  const buttons = document.querySelectorAll(".option");
+  buttons.forEach(function(btn,idx){
+    btn.disabled = true;
+    if(q.options[idx].correct) btn.classList.add("correct");
+    else if(idx===i) btn.classList.add("wrong");
+  });
+  if(chosen.correct) s.score++;
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback show " + (chosen.correct ? "ok" : "no");
+  fb.innerHTML =
+    '<div class="verdict">'+(chosen.correct ? "ماشاء اللہ! درست جواب" : "غلط جواب، درست جواب سبز رنگ میں دکھایا گیا ہے")+"</div>"+
+    '<div class="source">حوالہ: '+esc(q.source)+"</div>";
+  const last = s.index === s.questions.length-1;
+  document.getElementById("nextBox").innerHTML =
+    '<button class="btn btn-primary" onclick="nextQuestion()">'+(last ? "نتیجہ دیکھیں" : "اگلا سوال")+"</button>";
+}
+function nextQuestion(){
+  const s = session;
+  if(!s) return;
+  if(s.index < s.questions.length-1){
+    s.index++; s.answered = false; renderQuestion();
+  }else{
+    renderResult();
+  }
+}
+function renderResult(){
+  const s = session;
+  const total = s.questions.length;
+  const stars = starsFor(s.score,total);
+  const p = loadProgress();
+  if(s.isFinal){
+    const prev = p.final;
+    p.final = {
+      best: Math.max(prev ? prev.best : 0, s.score),
+      passed: (prev && prev.passed) || s.score>=FINAL_PASS,
+      lastScore: s.score,
+      date: new Date().toISOString()
+    };
+  }else{
+    const prev = p.levels[s.level];
+    p.levels[s.level] = {
+      best: Math.max(prev ? prev.best : 0, s.score),
+      stars: Math.max(prev ? prev.stars : 0, stars),
+      attempts: (prev ? prev.attempts : 0)+1,
+      lastScore: s.score
+    };
+  }
+  saveProgress(p);
+  let html =
+    '<section class="card center">'+
+      '<span class="chip">'+(s.isFinal ? "پوری کتاب کا کوئز ٹیسٹ" : "سبق "+s.level+" کا ٹیسٹ")+"</span>"+
+      "<h2>"+esc(levelTitle(s.level))+"</h2>"+
+      '<div class="score-big">'+s.score+" / "+total+"</div>"+
+      "<p><strong>آپ نے "+total+" میں سے "+s.score+" نمبر لیے</strong></p>"+
+      '<div class="stars">'+starsHtml(stars)+"</div>";
+  if(s.isFinal){
+    if(s.score>=FINAL_PASS){
+      html += "<p>مبارک ہو! آپ نے پوری کتاب کا کوئز ٹیسٹ پاس کر لیا ہے۔</p>"+
+        '<p class="muted">سرٹیفکیٹ کے لیے اپنا نام لکھیں:</p>'+
+        '<input type="text" id="certName" placeholder="اپنا نام یہاں لکھیں" maxlength="60">'+
+        '<button class="btn btn-primary" onclick="makeCertificate()">سرٹیفکیٹ بنائیں</button>'+
+        '<div id="certBox"></div>';
+    }else{
+      html += "<p>پاس ہونے کے لیے "+total+" میں سے "+FINAL_PASS+" نمبر ضروری ہیں۔ کتاب دوبارہ پڑھ کر پھر کوشش کریں، اللہ پاک آسانی فرمائے۔</p>";
+    }
+  }else{
+    html += "<p>"+(s.score===total ? "ماشاء اللہ! تمام جواب درست ہیں۔" :
+      s.score>=3 ? "بہت خوب! سبق اچھی طرح یاد ہو گیا ہے۔" :
+      "کوئی بات نہیں، سبق ایک مرتبہ پھر پڑھ کر دوبارہ کوشش کریں۔")+"</p>"+
+      "<p><strong>اگلا سبق کتاب سے پڑھیں</strong> اور اس کے آخر میں دیے گئے کوئز ٹیسٹ بٹن سے اگلے سبق کا کوئز ٹیسٹ کھولیں۔</p>";
+  }
+  html +=
+      '<button class="btn btn-soft no-print" onclick="startLevel('+s.level+')">'+
+        (s.isFinal ? "کوئز ٹیسٹ دوبارہ دیں" : "یہی ٹیسٹ دوبارہ دیں")+"</button>"+
+      '<button class="btn btn-soft no-print" onclick="renderHome()">میری کامیابی دیکھیں</button>'+
+    "</section>";
+  document.getElementById("app").innerHTML = html;
+  window.scrollTo(0,0);
+}
+function makeCertificate(){
+  const s = session;
+  const input = document.getElementById("certName");
+  const name = (input.value || "").trim();
+  if(!name){ input.focus(); input.placeholder = "پہلے اپنا نام لکھیں"; return; }
+  const p = loadProgress();
+  if(p.final){ p.final.name = name; saveProgress(p); }
+  const date = new Date().toLocaleDateString("ur-PK",{day:"numeric",month:"long",year:"numeric"});
+  let rows = "";
+  DATA.chapters.forEach(function(ch){
+    const rec = p.levels[ch.chapter];
+    rows += "<tr><td>"+esc(ch.title)+"</td>"+
+      '<td class="num">'+(rec ? rec.best+" / 5" : "—")+"</td>"+
+      '<td class="num">'+(rec ? starsHtml(rec.stars) : "—")+"</td></tr>";
+  });
+  document.getElementById("certBox").innerHTML =
+    '<div class="cert">'+
+      '<div class="brand">دعوتِ اسلامی فرض علوم</div>'+
+      "<h2>سرٹیفکیٹ</h2>"+
+      '<div class="gold-line"></div>'+
+      "<p>تصدیق کی جاتی ہے کہ</p>"+
+      '<div class="name">'+esc(name)+"</div>"+
+      "<p>نے <strong>طہارت</strong> (نصاب مسائلِ نماز، حصہ دوم) کا پوری کتاب کا کوئز ٹیسٹ "+
+      "<strong>"+s.questions.length+" میں سے "+s.score+" نمبر</strong> لے کر پاس کیا۔</p>"+
+      '<div class="score-big">'+s.score+" / "+s.questions.length+"</div>"+
+      '<p class="muted">تاریخ: '+esc(date)+"</p>"+
+      '<div class="gold-line"></div>'+
+      "<table><thead><tr><th>سبق</th><th class=\"num\">بہترین نمبر</th><th class=\"num\">ستارے</th></tr></thead>"+
+      "<tbody>"+rows+"</tbody></table>"+
+    "</div>"+
+    '<button class="btn btn-primary no-print" onclick="window.print()">سرٹیفکیٹ محفوظ / پرنٹ کریں</button>';
+  document.getElementById("certBox").scrollIntoView({behavior:"smooth"});
+}
+(function init(){
+  const params = new URLSearchParams(window.location.search);
+  const level = parseInt(params.get("level"),10);
+  if(level>=1 && level<=FINAL_LEVEL) startLevel(level);
+  else renderHome();
+})();
+</script>
+</body>
+</html>
